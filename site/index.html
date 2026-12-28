@@ -317,3 +317,4 @@ Promise.all(jobs.map(([f,ids])=>f().catch(e=>{console.warn(f.name,e);for(const i
 $('save').addEventListener('click',()=>$('cv').toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`ekubo-today-${S.vol?.y.date||'paper'}.png`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('msg').textContent='Saved. Now add it to your post.'},'image/png'))
 }
 </script></body></html>
+<!-- Ekubo Today -->
