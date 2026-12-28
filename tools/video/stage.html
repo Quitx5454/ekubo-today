@@ -1,0 +1,114 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+@font-face{font-family:"Besley";font-weight:400 900;src:url(/src/fonts/besley-latin-wght-normal.woff2)}
+@font-face{font-family:"Source Serif 4";font-weight:400;src:url(/src/fonts/source-serif-4-latin-400-normal.woff2)}
+@font-face{font-family:"Source Serif 4";font-weight:600;src:url(/src/fonts/source-serif-4-latin-600-normal.woff2)}
+*{margin:0;box-sizing:border-box}html,body{width:1920px;height:1080px;overflow:hidden;background:#005ce6}
+.full{position:absolute;inset:0;overflow:hidden}
+h1{font:900 176px/1.08 Besley;letter-spacing:-.03em;color:#fff}
+#bg{background:#005ce6}
+.dots{position:absolute;inset:-100px;background-image:radial-gradient(#ffffff2e 3px,transparent 3.6px);background-size:44px 44px}
+#open h1{position:absolute;left:110px;top:210px}#open h1 span{display:block;overflow:hidden;padding-right:120px;padding-bottom:.16em;margin-bottom:-.16em}#open h1 i{display:block;font-style:normal}
+#open img{position:absolute;right:0;bottom:0;width:900px;height:900px}
+#cam{position:absolute;left:0;top:0;transform-origin:0 0}
+#win{width:1440px;height:862px;background:#f4f3ee;border-radius:16px;overflow:hidden;box-shadow:0 0 0 2px #161514,0 50px 110px #0007}
+#bar{height:52px;background:#161514;display:flex;align-items:center;gap:10px;padding:0 20px}#bar u{width:14px;height:14px;border-radius:50%;background:#ff5f57}#bar u+u{background:#febc2e}#bar u+u+u{background:#28c840}
+#url{margin:0 auto;width:560px;height:32px;border-radius:8px;background:#fff;color:#161514;font:600 18px/32px "Source Serif 4";padding:0 16px;position:relative;left:-32px}
+#clip{height:810px;overflow:hidden;position:relative}iframe{border:0;width:1440px;display:block;position:absolute;left:0;top:0}
+#turn{position:absolute;inset:0;perspective:2200px;overflow:hidden}#turn div{position:absolute;inset:0;background:#f4f3ee;color:#161514;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 0 90px #0009;font:900 150px/1 Besley;letter-spacing:-.03em}#turn small{font:600 26px "Source Serif 4";letter-spacing:0}
+#tip{position:absolute;background:#ffd028;color:#161514;font:600 20px/1 "Source Serif 4";padding:9px 13px;white-space:nowrap;transform:translate(-50%,-130%)}
+#cap{position:absolute;left:80px;bottom:70px;background:#ffd028;color:#161514;font:900 66px/1 Besley;letter-spacing:-.02em;padding:24px 34px 30px;box-shadow:0 18px 50px #0005}
+#cur{position:absolute;width:52px;height:64px;left:0;top:0;filter:drop-shadow(0 5px 8px #0007)}
+#rip{position:absolute;border:6px solid #161514;border-radius:50%;width:120px;height:120px;margin:-60px 0 0 -60px}
+#shade{background:#ffd028}
+#card{position:absolute;width:1600px;height:900px;left:0;top:0;transform-origin:0 0;box-shadow:0 0 0 4px #161514,0 60px 130px #0008}
+#end{background:#ffd028;color:#161514}#end h1{color:#161514;position:absolute;left:110px;top:170px;font-size:158px}#end p{position:absolute;left:114px;top:718px;background:#161514;color:#fff;font:600 60px/1 "Source Serif 4";padding:26px 36px 32px}#end small{position:absolute;left:116px;top:872px;font:600 34px "Source Serif 4"}
+#end .b{position:absolute;right:0;bottom:0;width:760px;height:1080px;background:#005ce6;overflow:hidden}#end img{position:absolute;left:-85px;bottom:0;width:930px;height:930px}
+</style>
+<div id="bg" class="full"><div class="dots" id="dots"></div></div>
+<div id="open" class="full"><h1><span><i>The bear</i></span><span><i>got a</i></span><span><i>printing</i></span><span><i>press.</i></span></h1><img src="cut.png"></div>
+<div id="cam"><div id="win"><div id="bar"><u></u><u></u><u></u><div id="url"></div></div><div id="clip"><iframe id="f" src="/"></iframe><iframe id="g" src="/?back#2026-12-05"></iframe><div id="turn"><div><small>Turning to</small><span></span></div></div><div id="tip"></div></div></div></div>
+<div id="cap"></div><div id="rip"></div>
+<svg id="cur" viewBox="0 0 26 32"><path d="M2 2v23l6-5 4 10 5-2-4-10h8z" fill="#fff" stroke="#161514" stroke-width="2" stroke-linejoin="round"/></svg>
+<div id="shade" class="full"></div><img id="card">
+<div id="end" class="full"><h1>A new<br>issue<br>every day.</h1><p>ekubo-today.vercel.app</p><small>Fan-run news. Every day is Today.</small><div class="b"><img src="cut.png"></div></div>
+<script>
+const $=i=>document.getElementById(i),C=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),L=(a,b,p)=>a+(b-a)*p
+const P=(t,a,d)=>C((t-a)/d),out=p=>1-(1-p)**4,io=p=>p<.5?8*p**4:1-(-2*p+2)**4/2,back=p=>1+2.4*(p-1)**3+1.4*(p-1)**2
+const T1=11.7,T2=15.9,SV=22.5 // clicks: the Dec 5 bar, Back to today, Save the picture
+let D,G,R={},bars,H
+window.ready=async()=>{
+ for(const id of['f','g']){const f=$(id);while(!f.contentDocument?.body?.dataset.ready)await new Promise(r=>setTimeout(r,100));await f.contentDocument.fonts.ready;f.style.height=f.contentDocument.documentElement.scrollHeight+'px'}
+ await document.fonts.ready;D=$('f').contentDocument;G=$('g').contentDocument;H=D.documentElement.scrollHeight;await new Promise(r=>setTimeout(r,400))
+ const q=(k,s,d=D)=>{const b=d.querySelector(s).getBoundingClientRect();R[k]={x:b.left,y:b.top,w:b.width,h:b.height,cx:b.left+b.width/2,cy:b.top+b.height/2}}
+ q('lead','.lead');q('figs','.figs');q('mk','.mk');q('bars','#bars');q('book','.book');q('dao','.dao');q('press','.press');q('save','#save');q('cv','#cv');q('glead','.lead',G);q('home','#home',G)
+ bars=[...D.querySelectorAll('#bars button')].map(n=>{const e=n.firstChild,b=e.getBoundingClientRect();e.style.transformOrigin='bottom';return{e,x:b.left+b.width/2,y:b.top,t:n.title}})
+ $('card').src=D.getElementById('cv').toDataURL();await $('card').decode()
+ // camera keys: arrival, travel time, scroll, focus x, focus y (window px), zoom, moment the scroll jumps (page turns)
+ const S=y=>C(y,0,H-810),K=(t,d,sc,x,y,z,cut)=>({t,d,sc:S(sc),x,y:52+y-S(sc),z,cut})
+ KEY=[{t:0,d:.1,sc:0,x:720,y:431,z:1.12},{t:3.9,d:.9,sc:0,x:720,y:431,z:1.12},
+  K(5.1,1.1,R.lead.y-40,560,R.lead.cy-10,1.55),
+  K(6.9,.9,R.figs.y-300,R.figs.cx-150,R.figs.cy+80,1.6),
+  K(9.2,.9,R.mk.y-90,R.bars.cx+60,R.bars.cy-5,1.68),
+  K(12.6,.9,0,720,379,1.12,12.3),
+  K(14.1,.9,0,600,R.glead.cy-20,1.42),
+  K(15.75,.8,0,900,330,1.25),
+  K(16.7,.7,0,720,379,1.12,16.45),
+  K(18.1,.9,R.book.y-120,R.book.cx,R.book.cy+70,1.45),
+  K(20,.8,R.dao.y-200,R.dao.cx,R.dao.cy+75,1.5),
+  K(21.7,.9,R.press.y-120,R.press.cx,R.press.cy,1.32)]
+}
+let KEY
+function cam(t){let k={...KEY[0]};for(const n of KEY)if(t>n.t-n.d){const p=io(P(t,n.t-n.d,n.d));for(const a of['x','y','z'])k[a]=L(k[a],n[a],p);k.sc=n.cut?(t>=n.cut?n.sc:k.sc):L(k.sc,n.sc,p)}
+ k.z*=1+.012*Math.sin(t*.9);return k}
+const show=(e,v)=>$(e).style.display=v?'':'none'
+const CAPS=[[5.2,6.5,'A new front page every day'],[7,8.6,'Fresh numbers from Ekubo'],[9.3,11.3,'Every bar is an older issue'],[13.2,15,'Turn back to the big days'],[18.2,19.6,'What traded most'],[20.1,21.2,'DAO votes, no digging']]
+window.seek=t=>{
+ $('dots').style.transform=`translate(${-t*14%44}px,${-t*9%44}px)`
+ // opening
+ show('open',t<2.6);if(t<2.6){document.querySelectorAll('#open h1 i').forEach((e,i)=>{const q=io(P(t,1.95,.5)),u=P(t,.12+i*.22,.42);e.style.transformOrigin='left bottom';e.style.transform=`translateY(${-q*120}%) scale(${1+.07*Math.sin(u*Math.PI)*(1-u)})`})
+  const q=io(P(t,2,.55)),hop=[.5,1,1.5].reduce((s,b)=>s+Math.sin(P(t,b-.12,.3)*Math.PI)*34,0);document.querySelector('#open img').style.transform=`translateY(${40-hop+q*1000}px) rotate(${Math.sin(t*5)*.7}deg)`}
+ // window
+ const on=t>=2.05&&t<SV+2.9;show('cam',on)
+ const k=cam(t),e=out(P(t,2.05,1.1));let z=k.z*L(.55,1,e),dy=L(1150,0,e)
+ const tx=960-k.x*z,ty=540-k.y*z+dy,old=t>=12.3&&t<16.45
+ if(on){$('cam').style.transform=e<1?`perspective(2400px) translate(${tx}px,${ty}px) scale(${z}) translate(720px,431px) rotateX(${L(38,0,e)}deg) rotateY(${L(-26,0,e)}deg) translate(-720px,-431px)`:`translate(${tx}px,${ty}px) scale(${z})`
+  $('f').style.transform=`translateY(${-k.sc}px)`;$('f').style.visibility=old?'hidden':'';$('g').style.visibility=old?'':'hidden'
+  const U='ekubo-today.vercel.app';$('url').textContent=U.slice(0,Math.floor(P(t,2.45,.9)*U.length))+(t<3.7&&t*4%2<1.2?'|':'')
+  $('f').style.opacity=out(P(t,3.35,.35))
+  for(const[i,v,d,a,b]of[['f1',32.7,1,'$','M'],['f2',21.1,1,'$','M'],['f3',630,0,'$','']]){const p=out(P(t,6.6,1.1));D.getElementById(i).textContent=a+(v*p).toFixed(d)+b}
+  const N=D.getElementById('now'),np=back(P(t,7.6,.4));N.style.transformOrigin='left center';N.style.transform=`scale(${np})`;N.style.opacity=P(t,7.6,.1)
+  bars.forEach((b,i)=>b.e.style.transform=`scaleY(${Math.max(.001,back(P(t,8.85+i*.022,.5)))})`)
+  const T=D.getElementById('tok');T.style.transformOrigin='left center';T.style.transform=`scale(${back(P(t,17.85,.5))})`
+  D.querySelectorAll('#toks li').forEach((b,i)=>{const p=out(P(t,18+i*.12,.45));b.style.opacity=p;b.style.transform=`translateX(${L(90,0,p)}px)`})
+  D.querySelectorAll('#dao li').forEach((b,i)=>{const p=out(P(t,19.8+i*.1,.45));b.style.opacity=p;b.style.transform=`translateY(${L(40,0,p)}px)`})
+  const hm=G.getElementById('home'),hh=t>T2-.15;hm.style.background=hh?'#fff':'';hm.style.transform=t>T2&&t<T2+.18?'scale(.93)':''
+  const sv=D.getElementById('save'),hov=t>SV-.25;sv.style.background=hov?'#005ce6':'';sv.style.borderColor=hov?'#005ce6':'';sv.style.transform=t>SV&&t<SV+.18?'scale(.93)':''
+  // the page turns, as on the site
+  const tn=t<14?T1+.08:T2+.08,a=P(t,tn,.42),b=P(t,tn+.8,.46),w=document.querySelector('#turn div');show('turn',a>0&&b<1)
+  w.style.transformOrigin=b>0?'0 50%':'100% 50%';w.style.transform=`rotateY(${b>0?92*io(b):-92*(1-out(a))}deg)`;w.lastChild.textContent=t<14?'Dec 5':'Today'}
+ const scr=(x,y)=>[(x-k.x)*z+960,(52+y-k.sc-k.y)*z+540]
+ // cursor: page coordinates on the scrolled pages
+ const n5=bars.findIndex(b=>b.t.startsWith('Dec 5:')),last=bars.length-1,by=R.bars.y+165
+ const swp=io(P(t,9.75,1.6)),B=t>9.5&&t<T1+.3?bars[Math.round(L(last,n5,swp))]:null
+ const pts=[[3.6,0,1100,700],[5.3,.9,700,R.lead.cy+190],[7.6,.9,520,R.figs.cy+20],[9.7,.9,bars[last].x,by],[11.35,1.6,bars[n5].x,by],[12.32,0,bars[n5].x,520],[14.3,.9,820,R.glead.cy+120],[T2-.1,.9,R.home.cx,R.home.cy+6],[18,.9,R.book.x+900,R.book.cy+90],[20,.8,R.dao.cx-240,R.dao.cy+40],[22.35,1,R.save.cx+20,R.save.cy+8]]
+ let cx=pts[0][2],cy=pts[0][3];for(const[a,d,x,y]of pts)if(t>=a-d){const p=d?io(P(t,a-d,d)):1;cx=L(cx,x,p);cy=L(cy,y,p)}
+ const down=[T1,T2,SV].some(c=>t>c&&t<c+.18),hid=t>T1+.2&&t<T1+1.2||t>T2+.2&&t<T2+1.25
+ const[sx,sy]=scr(cx,cy);show('cur',t>3.6&&t<SV+.5&&!hid);$('cur').style.transform=`translate(${sx-4}px,${sy-4}px) scale(${down?.82:1})`;$('cur').style.opacity=out(P(t,3.6,.3))
+ bars.forEach(b=>b.e.style.background=B===b?'#c81e28':'')
+ show('tip',B&&t<T1+.12);if(B){$('tip').textContent=B.t;$('tip').style.left=C(B.x,90,1350)+'px';$('tip').style.top=Math.min(B.y,R.bars.y+150)-k.sc+'px'}
+ const cl=[T1,T2,SV].findLast(c=>t>c)??-9,r=P(t,cl+.02,.45);show('rip',r>0&&r<1&&(cl===SV||t<cl+.2));$('rip').style.cssText+=`;left:${sx}px;top:${sy}px;transform:scale(${L(.2,1.7,out(r))});opacity:${1-r}`
+ // captions
+ const c=CAPS.find(c=>t>=c[0]-.25&&t<c[1]+.25);show('cap',c);if(c){$('cap').textContent=c[2];const dk=c[2][0]==='D';$('cap').style.background=dk?'#161514':'#ffd028';$('cap').style.color=dk?'#fff':'#161514';const p=out(P(t,c[0]-.25,.4)),q=io(P(t,c[1],.25));$('cap').style.transform=`translateX(${L(-1500,0,p)-1600*q}px)`}
+ // the picture leaves the page
+ const g=io(P(t,SV+.2,.85)),E=SV+2.6;show('card',t>SV+.2&&t<E+.8);show('shade',t>SV+.2&&t<E+.8);$('shade').style.opacity=g
+ if(t>SV+.2){const[ax,ay]=scr(R.cv.x,R.cv.y),aw=R.cv.w*z/1600,q=io(P(t,E,.6)),s=L(aw,.98,g)*(1+.02*P(t,SV+1,1.6)),W=1600*s,Hh=900*s
+  const x=L(ax,960-W/2,g),y=L(ay,540-Hh/2,g)-Math.sin(g*Math.PI)*60-q*1300
+  $('card').style.transform=`translate(${x}px,${y}px) translate(${W/2}px,${Hh/2}px) rotate(${Math.sin(g*Math.PI)*-9+L(0,-1.6,g)-q*8}deg) translate(${-W/2}px,${-Hh/2}px) scale(${s})`}
+ // end card
+ show('end',t>=E);if(t>=E){const p=out(P(t,E+.25,.6));$('end').style.background=t<E+.8?'transparent':''
+  document.querySelector('#end h1').style.transform=`translateX(${L(-1200,0,p)}px)`
+  $('end').querySelector('p').style.transform=`translateX(${L(-1200,0,out(P(t,E+.5,.6)))}px)`;$('end').querySelector('small').style.opacity=P(t,E+1,.4)
+  $('end').querySelector('.b').style.transform=`translateX(${L(780,0,out(P(t,E+.2,.7)))}px)`
+  $('end').querySelector('img').style.transform=`translateY(${L(950,0,back(P(t,E+.45,.8)))}px) rotate(${Math.sin(t*2.2)*.6}deg)`}
+}
+</script>

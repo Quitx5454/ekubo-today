@@ -1,0 +1,10 @@
+{
+  "name": "ekubo-today",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check && node --test test/*.test.js",
+    "test:page": "python3 tools/check_page.py",
+    "video": "bash tools/video/make.sh"
+  }
+}

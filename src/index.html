@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Ekubo Today</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A fan-run daily front page about Ekubo, printed live from public data.">
+<link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ekubo-today.vercel.app/cover.jpg"><meta property="og:image" content="https://ekubo-today.vercel.app/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://ekubo-today.vercel.app/"><meta property="og:type" content="website">
+<meta property="og:title" content="Ekubo Today"><meta property="og:description" content="A fan-run daily front page about Ekubo, printed live from public data.">
+<style>
+%%FONTS%%
+:root{color-scheme:light;--paper:#f4f3ee;--ink:#161514;--soft:#5b5852;--rule:#161514;--blue:#005ce6;--red:#c81e28;--sun:#ffd028}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Besley,"Bookman Old Style",Georgia,serif;line-height:1.06;margin:0;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px}a:hover{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.w{max-width:1240px;margin:auto;padding-inline:20px}
+.miss{color:var(--soft);font-style:italic}
+.soft{color:var(--soft);font-size:15px}
+button,.btn{font:600 16px/1 "Source Serif 4",Georgia,serif;min-height:46px;padding:0 20px;border:2px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.btn.alt,button.alt{background:none;color:var(--ink)}button:hover,.btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header .w{padding-top:18px}
+.mast{font-size:clamp(46px,11.2vw,146px);font-weight:900;text-align:center;letter-spacing:-.03em;line-height:1;padding-bottom:.25em}
+.ear{display:flex;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;border-block:2px solid var(--rule);padding:8px 0;font-size:15px}
+.ear+.ear{border-top:0;font-weight:600}.ear[hidden]{display:none}
+</style>
+<style>
+.back{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff}.back[hidden]{display:none}
+.back .w{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;padding-block:8px}.back b{margin-right:auto;font-weight:600}
+.back button{background:none;border-color:#ffffff80;padding:0 14px}.back button:last-child{background:var(--sun);border-color:var(--sun);color:var(--ink)}.back button:hover{background:#fff;border-color:#fff;color:var(--ink)}@media(max-width:560px){.back b{flex-basis:100%}.back button{flex:1;justify-content:center;padding:0 8px}}.back button:disabled{opacity:.35;pointer-events:none}
+.turn{position:fixed;inset:0;z-index:9;perspective:2200px;pointer-events:none;overflow:hidden}.turn[hidden]{display:none}
+.turn div{position:absolute;inset:0;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;transform-origin:100% 50%;transform:rotateY(-92deg);box-shadow:0 0 90px #0009;font:900 clamp(44px,10vw,130px)/1 Besley,Georgia,serif;letter-spacing:-.03em}
+.turn small{font:600 20px "Source Serif 4",Georgia,serif;letter-spacing:0}
+.turn.in div{transform:none;transition:transform .42s cubic-bezier(.3,0,.2,1)}
+.turn.out div{transform-origin:0 50%;transform:rotateY(92deg);transition:transform .46s cubic-bezier(.6,0,.7,1)}
+</style>
+<nav class="back" id="back" aria-label="Back issues" hidden><div class="w"><b id="backt"></b><button id="older">Older</button><button id="newer">Newer</button><button id="home">Back to today</button></div></nav>
+<div class="turn" id="turn" aria-hidden="true" hidden><div><small id="turns">Turning to</small><span id="turnd"></span></div></div>
+<header><div class="w">
+ <h1 class="mast">Ekubo Today</h1>
+ <div class="ear"><span id="no">No. 1</span><span id="date"></span><span>Fan-run news. Every day is Today.</span></div>
+ <div class="ear" id="readers" hidden><span id="rd"></span><span id="rm"></span></div>
+</div></header>
+
+<main>
+<style>
+.lead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;margin-top:22px;background:var(--blue);color:#fff}
+.lead>div{padding:clamp(22px,4vw,54px);display:flex;flex-direction:column;justify-content:center;gap:20px}
+.lead>div{padding-left:max(clamp(20px,4vw,54px),calc((100vw - 1240px)/2 + 20px))}
+.lead h2{font-size:clamp(34px,5.4vw,72px);font-weight:900;letter-spacing:-.02em}
+.lead p{margin:0;font-size:clamp(18px,1.7vw,22px);line-height:1.45;max-width:34em}
+.lead button{align-self:flex-start;background:none;border-color:#fff}.lead button[hidden]{display:none}.lead button:hover{background:#fff;border-color:#fff;color:var(--ink)}
+.lead figure{margin:0;position:relative;min-height:min(46vw,560px)}
+.lead img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;position:absolute;inset:0}
+.quip{position:absolute;left:0;bottom:22px;background:var(--sun);color:var(--ink);padding:9px 14px;font-weight:600;font-size:16px;line-height:1.3;max-width:calc(100% - 20px)}
+@media(max-width:780px){.lead{grid-template-columns:1fr}.lead figure{aspect-ratio:1;order:-1}.lead>div{padding-left:20px}}
+</style>
+<section class="lead" aria-live="polite">
+ <div><h2 id="head">Warming up the press</h2><p id="deck">The bear is collecting today's numbers.</p><button id="arch">Turn to the previous issue</button></div>
+ <figure><img alt="A cartoon bear in black glasses reading a newspaper called Ekubo today" src="%%BEAR%%"><figcaption class="quip" id="quip"></figcaption></figure>
+</section>
+
+<style>
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:2px solid var(--rule)}
+.figs>div{padding:24px 24px 22px;border-left:1px solid #1615143d}.figs>div:first-child{border:0;padding-left:0}
+.figs .big{font-size:clamp(30px,4.6vw,58px);font-weight:900;letter-spacing:-.02em}
+.figs span{display:block}.figs .lab{font-weight:600}.figs .now{margin-top:10px;font-weight:600;color:var(--blue)}.figs .now[hidden]{display:none}
+@media(max-width:680px){.figs{grid-template-columns:1fr}.figs>div{border-left:0;border-top:1px solid #1615143d;padding:16px 0}}
+</style>
+<div class="w"><section class="figs" aria-label="Key figures">
+ <div><span class="lab" id="l1">Volume yesterday</span><span class="big" id="f1">…</span><span class="soft" id="f1s">&nbsp;</span><span class="now" id="now" hidden></span></div>
+ <div><span class="lab">Locked in pools</span><span class="big" id="f2">…</span><span class="soft" id="f2s">&nbsp;</span></div>
+ <div><span class="lab" id="l3">Protocol revenue, 24 hours</span><span class="big" id="f3">…</span><span class="soft" id="f3s">&nbsp;</span></div>
+</section></div>
+
+<style>
+.mk{scroll-margin-top:60px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px 48px;padding-block:34px}
+.mk h2,.two h2,.book h2,.press h2{font-size:clamp(26px,3vw,38px);font-weight:900;margin-bottom:14px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:264px;border-bottom:2px solid var(--ink)}
+.bars button{flex:1;height:100%;min-height:0;padding:0;border:0;background:none;display:flex;align-items:flex-end}.bars button{cursor:pointer}.bars button:hover{background:#1615141a}
+.bars i{width:100%;background:var(--ink);min-height:2px;display:block}.bars [aria-pressed=true] i{background:var(--blue)}.bars button:hover i{background:var(--red)}
+.tap{margin:0 0 14px}
+.ax{display:flex;justify-content:space-between}
+.net{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin-bottom:14px}
+.net b{font-weight:600}.net u{grid-column:1/-1;height:12px;background:#16151418;display:block}.net u i{display:block;height:100%;background:var(--blue);min-width:2px}
+@media(max-width:780px){.mk{grid-template-columns:1fr}}
+</style>
+<div class="w"><section class="mk" id="archive">
+ <div><h2>Older issues</h2><p class="tap">Every bar is one day's paper. Click a bar to open it.</p><div class="bars" id="bars" role="group" aria-label="Days of trading"></div><div class="ax soft"><span id="ax0"></span><span id="axm">Yesterday in blue</span><span id="ax1"></span></div></div>
+ <div><h2>Where it traded</h2><div id="nets"></div></div>
+</section></div>
+
+<style>
+.book{background:var(--ink);color:#fff;padding-block:40px}
+.book .soft{color:#c9c5bb}.book a:hover{color:var(--sun)}
+.book .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px 48px}
+.book .big{display:block;overflow-wrap:anywhere;font-size:clamp(52px,8vw,108px);font-weight:900;color:var(--sun);letter-spacing:-.03em;line-height:1}
+.ord{list-style:none;margin:0;padding:0}.ord li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:11px 0;border-top:1px solid #ffffff3d}
+.ord b{font-weight:600}
+@media(max-width:780px){.book .top{grid-template-columns:1fr}}
+</style>
+<section class="book" id="book"><div class="w top">
+ <div><h2>Token of the day</h2><span class="big" id="tok">…</span><p id="tokt" style="margin:14px 0 0"></p></div>
+ <ol class="ord" id="toks" aria-label="Most traded tokens yesterday"></ol>
+</div></section>
+
+<style>
+.st{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}.st li{padding:14px 0;border-top:1px solid #1615143d}
+.st a{font-weight:600;text-decoration:none;font-size:19px;line-height:1.35;overflow-wrap:anywhere}.st a:hover{text-decoration:underline}
+@media(max-width:780px){.st{grid-template-columns:1fr}}
+</style>
+<section class="w dao" id="daos" style="padding-block:40px"><h2 style="font-size:clamp(26px,3vw,38px);font-weight:900;margin-bottom:14px">From the DAO</h2><ul class="st" id="dao"></ul></section>
+
+<style>
+.press{background:var(--sun);padding-block:40px}
+.press .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:26px 48px;align-items:center}
+.press canvas{width:100%;height:auto;display:block;border:2px solid var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:780px){.press .w{grid-template-columns:1fr}}
+footer{padding-block:28px 44px}footer p{margin:0 0 8px;max-width:62em}
+</style>
+<section class="press"><div class="w">
+ <div><h2 id="take">Take today's front page</h2><p style="margin:0">Save it as a picture, then add it to your post.</p>
+ <div class="row"><button id="save" disabled>Save the picture</button><a class="btn alt" id="post" target="_blank" rel="noopener" href="https://x.com/intent/post">Write a post on X</a></div><p class="soft" id="msg" role="status" style="color:var(--ink)"></p></div>
+ <canvas id="cv" width="1600" height="900" role="img" aria-label="Today's front page as a picture"></canvas>
+</div></section>
+</main>
+
+<footer class="w soft">
+ <p>Numbers come live from Ekubo's public API each time you open the page. Days are counted in UTC. Readers are counted without cookies, and no addresses are stored. <span id="upd"></span></p>
+ <p>Ekubo Today is fan-run and not affiliated with Ekubo. Its maker also launched $TODAY, a <a href="https://starklaunchy.fun/token/0x5d3f036eea724c087959cbcc4859cffa608804c2680ed5097fd32cc043537c7">fan-made memecoin</a> paired with EKUBO. Nothing here is financial advice.</p>
+</footer>
+
+<script>
+{
+const API='https://prod-api.ekubo.org',FIRST=Date.UTC(2026,11,27),DAY=864e5
+const $=i=>document.getElementById(i)
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';')
+const NET={'0x1':'Ethereum','0x38':'BNB Chain','0x1237':'Robinhood Chain','0x2105':'Base','0xa4b1':'Arbitrum','0xa':'Optimism','0x64':'Gnosis','0x82':'Unichain','0x89':'Polygon','0x8f':'Monad','0x1e0':'World Chain','0x10e6':'MegaETH','0xdef1':'Ink','0x534e5f4d41494e':'Starknet'}
+const net=c=>NET[c]||'Chain '+parseInt(c)
+const usd=n=>n>=1e9?'$'+(n/1e9).toFixed(2)+'B':n>=1e6?'$'+(n/1e6).toFixed(1)+'M':n>=1e4?'$'+Math.round(n/1e3)+'K':n>=1e3?'$'+(n/1e3).toFixed(1)+'K':n>=1?'$'+Math.round(n):'under $1'
+const dt=(t,o)=>new Date(t).toLocaleDateString('en-US',{timeZone:'UTC',...o})
+const MISS='This story missed the press deadline. Reload to try again.'
+const S={}
+const load=async u=>{const c=new AbortController,t=setTimeout(()=>c.abort(),25000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}}
+
+const get=async u=>{ // each answer is kept for 10 minutes in the visitor's own browser, so reloads don't hit the API again
+ const k='et1:'+u;try{const x=JSON.parse(localStorage.getItem(k));if(x&&Date.now()-x.t<6e5)return x.d}catch{}
+ const d=await load(u);try{localStorage.setItem(k,JSON.stringify({t:Date.now(),d}))}catch{}return d}
+
+const LONG={weekday:'long',day:'numeric',month:'long',year:'numeric'},SHORT={month:'short',day:'numeric'}
+// Trading of 26 December 2026 was printed in No. 1, on the 27th
+const issue=date=>Math.floor((Date.parse(date)+DAY-FIRST)/DAY)+1
+const Q=["I read the code so you don't have to.","Still reading. Do not disturb.","My price is my price.","Bears read. Bulls skim.","I came for the news and stayed for the commits.","No comment. I'm on page two.","Everything is fine. I checked onchain."]
+$('date').textContent=dt(Date.now(),LONG);$('no').textContent='No. '+Math.max(1,Math.floor((Date.now()-FIRST)/DAY)+1)
+
+const STABLE=/USD|DAI|EUR|FRAX/i
+// Where did a change come from? Plain arithmetic: the day minus its 7-day average, network by network.
+// It names the source of a change. It never guesses the reason behind it.
+function source(networks,yi,days){
+ const mean=a=>days.reduce((s,i)=>s+(a[i]||0),0)/days.length
+ const n=networks.map(x=>{const a=mean(x.usd),v=x.usd[yi]||0;return{name:net(x.chain_id),v,a,d:v-a}}).filter(x=>x.v>=1||x.a>=1)
+ const avg=n.reduce((s,x)=>s+x.a,0),d=n.reduce((s,x)=>s+x.d,0)
+ if(!avg||Math.abs(d/avg)<.05)return''
+ const up=d>0,word=up?'jump':'drop',c=[...n].sort((a,b)=>up?b.d-a.d:a.d-b.d)[0],sh=c.d/d
+ const part=sh>=.95?`the whole ${word}`:`${Math.round(sh*100)}% of the ${word}${sh>=.5?'':', more than any other network'}`
+ const o=n.filter(x=>x!==c&&x.d*d<0&&x.a&&Math.abs(x.d/x.a)>=.03&&Math.abs(x.d)>=avg*.01).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d))[0]
+ return`${c.name} explains ${part}.`+(o?` ${o.name} went ${o.d>0?'up':'down'} ${Math.round(Math.abs(o.d/o.a)*100)}%.`:'')
+}
+
+async function volume(){
+ const d=S.d=await get(API+'/overview/volume/chart'),today=new Date().toISOString().slice(0,10)
+ // today is still running (UTC), so it stays out of the averages and the chart and is shown on its own
+ S.all=d.dates.map((x,i)=>({date:x,v:d.networks.reduce((s,n)=>s+(n.usd[i]||0),0),i})).filter(x=>x.date<today)
+ if(S.all.length<4)throw Error('short')
+ const max=Math.max(...S.all.map(x=>x.v)),ti=d.dates.indexOf(today);S.sofar=ti<0?0:d.networks.reduce((s,n)=>s+(n.usd[ti]||0),0)
+ $('bars').innerHTML=S.all.map((x,k)=>{const l=esc(dt(x.date,SHORT))+': '+usd(x.v);return`<button data-k="${k}" aria-label="${l}" title="${l}"><i style="height:${(x.v/max*100).toFixed(1)}%"></i></button>`}).join('')
+ $('ax0').textContent=dt(S.all[0].date,SHORT);$('ax1').textContent=dt(S.all.at(-1).date,SHORT);$('axm').textContent='Highest day '+usd(max)
+ S.max=max;S.min=Math.min(...S.all.map(x=>x.v))
+}
+async function tvl(){const d=await get(API+'/overview/tvl/chart');S.tvl=d.totals;S.tvd=d}
+
+// Prints the paper for day k of S.all. The last day is today's paper, any other is a back issue.
+function print(k){
+ const d=S.d,y=S.all[k],prev=S.all.slice(Math.max(0,k-7),k),old=S.old=k<S.all.length-1,no=issue(y.date),when=dt(y.date,SHORT);S.k=k
+ const avg=prev.length===7?prev.reduce((s,x)=>s+x.v,0)/prev.length:0,ch=avg?y.v/avg-1:null,p=ch===null?0:Math.round(Math.abs(ch)*100)
+ S.vol={y,ch,nets:d.networks.map(n=>({n:net(n.chain_id),v:n.usd[y.i]||0})).filter(n=>n.v>=1).sort((a,b)=>b.v-a.v)}
+ S.why=avg?source(d.networks,y.i,prev.map(x=>x.i)):''
+ S.label=no>0?'No. '+no:'Back issue';S.day=old?dt(y.date,{day:'numeric',month:'long',year:'numeric'}):dt(Date.now(),{day:'numeric',month:'long',year:'numeric'})
+ $('no').textContent=S.label;$('date').textContent=old?'Trading of '+dt(y.date,LONG):dt(Date.now(),LONG)
+ $('quip').textContent=Q[((no-1)%Q.length+Q.length)%Q.length]
+ $('l1').textContent=old?'Volume on '+when:'Volume yesterday';$('f1').textContent=usd(y.v)
+ $('f1s').textContent=ch===null?'Too early in our archive for an average':p?`${p}% ${ch>0?'above':'below'} its 7-day average`:'Right on its 7-day average'
+ $('now').hidden=old||S.sofar<1;$('now').textContent='So far today: '+usd(S.sofar)
+ for(const b of $('bars').children)b.setAttribute('aria-pressed',+b.dataset.k===k)
+ $('nets').innerHTML=S.vol.nets.slice(0,6).map(n=>`<div class="net"><b>${esc(n.n)}</b><span>${usd(n.v)}</span><u><i style="width:${n.v/S.vol.nets[0].v*100}%"></i></u></div>`).join('')
+ const T={};for(const n of d.networks)for(const t of n.tokens||[]){const x=T[t.symbol]??={s:t.symbol,v:0,w:0};x.v+=t.usd[y.i]||0;if(avg)x.w+=prev.reduce((s,q)=>s+(t.usd[q.i]||0),0)/prev.length}
+ // The API lists only the five largest tokens of each network right now, and the rest as one sum.
+ // A token is ranked only while no unlisted one could be bigger.
+ const floor=Math.max(1,...d.networks.map(n=>{if(!n.tokens?.length||!n.other)return 0;const o=n.other[y.i]||0;return old?o:Math.min(o,...n.tokens.map(t=>t.usd[y.i]||0))}))
+ const top=Object.values(T).filter(t=>t.v>=floor&&!STABLE.test(t.s)).sort((a,b)=>b.v-a.v).slice(0,6);S.tok=top[0]
+ const vs=t=>{if(!avg)return'';const c=t.w?Math.round((t.v/t.w-1)*100):null;return c===null?'new this week':c===0?'level with its 7-day average':`${Math.abs(c)}% ${c>0?'above':'below'} its 7-day average`}
+ $('book').hidden=!top[0]
+ if(top[0]){$('tok').textContent=top[0].s;$('tokt').textContent=`${usd(top[0].v)} traded ${old?'on '+when:'yesterday'}${avg?', '+vs(top[0]):''}. Stablecoins are left out.`
+  $('toks').innerHTML=top.slice(1).map(t=>`<li><b>${esc(t.s)}</b><b>${usd(t.v)}</b><span class="soft">${vs(t)}</span></li>`).join('')}
+}
+function figures(){ // the two figures that mean something else in a back issue
+ const y=S.vol?.y
+ if(S.old){
+  const i=S.tvd?S.tvd.dates.indexOf(y.date):-1;S.lock=i<0?null:S.tvd.networks.reduce((s,n)=>s+(n.usd[i]||0),0)
+  $('f2').textContent=S.lock===null?'–':usd(S.lock);$('f2s').textContent='When that day closed'
+  const n=S.all.length,r=S.all.filter(x=>x.v>y.v).length+1,o=r+(r%100>10&&r%100<14?'th':['th','st','nd','rd'][r%10]||'th')
+  $('l3').textContent='Rank by volume';$('f3').textContent=o;$('f3s').textContent=`Out of the ${n} days on this page`;S.third=['Rank by volume',`${o} of ${n}`]
+ }else{
+  S.lock=S.tvl?S.tvl.tvlUsd:null;const x=S.tvl?.tvlDeltaUsdYesterday
+  $('f2').textContent=S.lock===null?'–':usd(S.lock);$('f2s').textContent=S.lock===null?'Missed the press deadline':Math.abs(x)<1?'No net moves yesterday':`${usd(Math.abs(x))} net ${x>0?'added':'withdrawn'} yesterday`
+  $('l3').textContent='Protocol revenue, 24 hours';$('f3').textContent=S.rev==null?'–':usd(S.rev);$('f3s').textContent=S.rev==null?'Missed the press deadline':'Used to buy back EKUBO for the DAO';S.third=['Revenue, 24 hours',S.rev==null?'–':usd(S.rev)]
+ }
+}
+const key=(c,a)=>BigInt(c)+':'+BigInt(a)
+async function tokens(list){
+ const u=[...new Set(list)],m=new Map
+ await Promise.all(Array.from({length:Math.ceil(u.length/40)},(_,i)=>u.slice(i*40,i*40+40)).map(async p=>{
+  for(const t of await get(API+'/tokens/batch?'+p.map(x=>'id='+x).join('&')))m.set(key(t.chain_id,t.address),t)}))
+ return m
+}
+async function revenue(){
+ const r=(await get(API+'/overview/revenue')).revenueByToken_24h.filter(x=>x.revenue!=='0')
+ const m=await tokens(r.map(x=>x.chain_id+':'+x.token));let s=0
+ for(const x of r){const t=m.get(key(x.chain_id,x.token));if(t?.usd_price)s+=Number(x.revenue)/10**t.decimals*t.usd_price}
+ S.rev=s
+}
+
+async function dao(){
+ const p=(await get(API+'/governance/0x534e5f4d41494e/proposals')).proposals.filter(x=>x.description).sort((a,b)=>b.createdTime-a.createdTime).slice(0,4)
+ $('dao').innerHTML=p.map(x=>{let t=x.description.split('\n').map(s=>s.replace(/^[#\s]+/,'').replace(/[*_`]/g,'').trim()).find(Boolean)||'Untitled proposal';if(t.length>120)t=t.slice(0,117)+'…'
+  return `<li><a href="https://ekubo.org/governance/proposals/${encodeURIComponent(x.id)}" target="_blank" rel="noopener">${esc(t)}</a><br><span class="soft">${dt(x.createdTime*1000,{month:'short',day:'numeric',year:'numeric'})}${x.executed_tx_hash?', executed':', not executed'}</span></li>`}).join('')
+}
+
+function headline(){
+ const v=S.vol
+ if(!v)return ['Today\'s paper is stuck in the press','The data did not arrive. Reload to try again.']
+ const p=Math.round(Math.abs(v.ch||0)*100),a=usd(v.y.v),n=v.nets
+ const h=v.y.v===S.max?`Busiest day in a month: ${a}`:v.y.v===S.min?`Quietest day in a month: ${a}`:p>=20&&v.ch>0?`Volume jumps ${p}% to ${a}`:p>=20?`Trading cools ${p}% to ${a}`:`${v.ch===null?'A':'Another'} ${a} day on Ekubo`
+ let d=n[1]?`${n[0].n} led with ${usd(n[0].v)} and ${n[1].n} followed with ${usd(n[1].v)}.`:n[0]?`${n[0].n} did all the work.`:''
+ if(S.why)d=S.why
+ else if(S.tok)d+=` ${S.tok.s} was the most traded token, stablecoins aside.`
+ return[h,d]
+}
+function wrap(x,t,w){const o=[];let l='';for(const k of t.split(' ')){if(l&&x.measureText(l+' '+k).width>w){o.push(l);l=k}else l=l?l+' '+k:k}o.push(l);return o}
+let run=0
+async function card(h,d){
+ const me=++run
+ await Promise.race([Promise.all([document.fonts.load('900 80px Besley'),document.fonts.load('600 30px "Source Serif 4"')]),new Promise(r=>setTimeout(r,4000))]).catch(()=>{})
+ const x=$('cv').getContext('2d'),im=document.querySelector('.lead img');await im.decode().catch(()=>{});if(me!==run)return
+ const D=s=>`900 ${s}px Besley,Georgia,serif`,B=s=>`600 ${s}px "Source Serif 4",Georgia,serif`
+ x.fillStyle='#f4f3ee';x.fillRect(0,0,1600,900);x.fillStyle='#161514';x.textBaseline='alphabetic'
+ x.font=D(92);x.textAlign='left';x.fillText('Ekubo Today',44,104)
+ x.font=B(27);x.textAlign='right';x.fillText(S.label||'',1556,62);x.fillText(S.day||'',1556,102)
+ x.fillStyle='#005ce6';x.fillRect(0,140,1600,560)
+ x.drawImage(im,0,20,900,860,1014,140,586,560)
+ x.fillStyle='#fff';x.textAlign='left';let s=88,L;do{x.font=D(s);L=wrap(x,h,900);s-=4}while((L.length>4||L.some(l=>x.measureText(l).width>900))&&s>44)
+ const lh=(s+4)*1.08;x.font=B(31);const T=wrap(x,d,890).slice(0,4),tot=L.length*lh+24+T.length*42;let y=140+(560-tot)/2+lh*.8
+ x.font=D(s+4);for(const l of L){x.fillText(l,44,y);y+=lh}
+ y+=8;x.font=B(31);for(const l of T){x.fillText(l,46,y);y+=42}
+ const F=[[S.old?'Volume that day':'Volume yesterday',S.vol?usd(S.vol.y.v):'–'],['Locked in pools',S.lock!=null?usd(S.lock):'–'],S.third||['Revenue, 24 hours','–']]
+ F.forEach(([a,b],i)=>{const X=44+i*400;x.fillStyle='#161514';x.font=B(27);x.fillText(a,X,752);x.font=D(66);x.fillText(b,X,824)})
+ x.fillStyle='#5b5852';x.font=B(23);x.fillText('Fan-run news from public data. Every day is Today.',44,874)
+ $('save').disabled=false
+}
+
+const SITE='https://ekubo-today.vercel.app/'
+async function show(k){
+ if(S.all)print(k);figures()
+ const[h,d]=headline(),old=S.old;$('head').textContent=h;$('deck').textContent=d
+ $('daos').hidden=$('arch').hidden=old;$('back').hidden=!old;$('take').textContent=old?'Take this front page':"Take today's front page";$('msg').textContent=''
+ if(old){$('backt').textContent='Back issue: '+dt(S.vol.y.date,{month:'long',day:'numeric'});$('older').disabled=k===0}
+ $('post').href='https://x.com/intent/post?text='+encodeURIComponent(`📰 EKUBO TODAY ${old?'back issue: '+dt(S.vol.y.date,SHORT):'#'+issue(S.vol?.y.date||new Date(Date.now()-DAY).toISOString().slice(0,10))}\n\n${h}.\n\n${d}\n\nEvery day is Today. 🐻\n\n${SITE}${old?'#'+S.vol.y.date:''}`)
+ await card(h,d)
+}
+// The address holds the day, as in #2026-12-05, so every issue has its own link and the browser's Back button works
+const want=()=>{const k=S.all?.findIndex(x=>'#'+x.date===location.hash)??-1;return k<0?(S.all?.length||1)-1:k}
+const wait=ms=>new Promise(r=>setTimeout(r,ms))
+let busy=false
+async function turn(){
+ if(busy||!S.all)return;let k=want();if(k===S.k)return
+ busy=true;const T=$('turn'),still=matchMedia('(prefers-reduced-motion:reduce)').matches
+ $('turnd').textContent=k===S.all.length-1?'Today':dt(S.all[k].date,SHORT)
+ if(!still){T.className='turn';T.hidden=false;T.offsetWidth;T.classList.add('in');await wait(440)}
+ show(k);scrollTo({top:0,behavior:'instant'})
+ if(!still){await wait(240);T.classList.replace('in','out');T.offsetWidth;await wait(480);T.hidden=true}
+ busy=false;turn()
+}
+const go=k=>{const last=k>=S.all.length-1;if(last)history.pushState(null,'',location.pathname+location.search);else location.hash=S.all[k].date;turn()}
+addEventListener('hashchange',turn);addEventListener('popstate',turn)
+$('bars').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!busy){if(+b.dataset.k===S.k)scrollTo({top:0,behavior:'smooth'});else go(+b.dataset.k)}})
+$('arch').addEventListener('click',()=>{if(S.all&&!busy)go(S.k-1)})
+$('older').addEventListener('click',()=>busy||go(Math.max(0,S.k-1)));$('newer').addEventListener('click',()=>busy||go(S.k+1));$('home').addEventListener('click',()=>busy||go(S.all.length-1))
+
+// Reader count. If the counter is down or not set up, the line simply stays hidden.
+fetch('/api/visits',{method:'POST'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(v=>{
+ const n=x=>x.toLocaleString('en-US')+(x===1?' reader':' readers')
+ $('rd').textContent=n(v.today)+' today';$('rm').textContent=n(v.month)+' since '+dt(v.since,SHORT);$('readers').hidden=false
+}).catch(e=>console.info('reader count is off',e))
+
+const jobs=[[volume,['f1','bars','nets','tok']],[tvl,[]],[revenue,[]],[dao,['dao']]]
+Promise.all(jobs.map(([f,ids])=>f().catch(e=>{console.warn(f.name,e);for(const i of ids){const el=$(i);if(/^(f1|tok)$/.test(i)){el.textContent='–';if($(i+'s'))$(i+'s').textContent='Missed the press deadline'}else el.innerHTML=(/^[UO]L$/.test(el.tagName)?'<li class="miss">':'<p class="miss">')+MISS}}))).then(async()=>{
+ $('upd').textContent='Printed at '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'UTC'})+' UTC.'
+ await show(want());document.body.dataset.ready=1
+})
+$('save').addEventListener('click',()=>$('cv').toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`ekubo-today-${S.vol?.y.date||'paper'}.png`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('msg').textContent='Saved. Now add it to your post.'},'image/png'))
+}
+</script></body></html>
